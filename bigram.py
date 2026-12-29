@@ -1,11 +1,18 @@
 import random
 
-text="the cat sat the cat ran the dog sat"
+text=open("training_text.txt", encoding="utf-8").read().lower()
+text=text.replace('"', "")
+text=text.replace(".", " .")
+text=text.replace(",", " ,")
+text=text.replace("?", " ?")
+text=text.replace("!", " !")
+text=text.replace(";", " :")
+text=text.replace(":", " :")
 words=text.split()
 
 word="the"
 
-for step in range(8):
+for step in range(30):
     print(word, end=" ")
 
     followers=[]
@@ -15,3 +22,4 @@ for step in range(8):
 
     next_word=random.choice(followers)
     word=next_word
+print()
